@@ -59,6 +59,8 @@ const LABELS: Record<string, string> = {
   static: "Website",
   webapp: "Web Application",
   ecommerce: "E-Commerce Store",
+  pos: "POS & Payments System",
+  ai: "AI Automation",
   branding: "Branding & Identity",
   mobile: "Mobile App",
   other: "Something Else",

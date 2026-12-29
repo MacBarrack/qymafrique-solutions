@@ -14,6 +14,8 @@ const services = [
   "Web Development",
   "Mobile Apps",
   "E-Commerce",
+  "POS & Payments",
+  "AI Automation",
   "Branding",
   "Digital Marketing",
 ]

@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight, Palette, Code, Megaphone, ShoppingCart, Video, Lightbulb } from "lucide-react"
+import { ArrowRight, Palette, Code, Megaphone, ShoppingCart, Video, Lightbulb, Store, Bot } from "lucide-react"
 
 const services = [
   {
@@ -65,6 +65,22 @@ const services = [
       { name: "AQILI",        url: "https://aqili-woad.vercel.app" },
     ],
   },
+  {
+    num: "07",
+    icon: Store,
+    title: "POS & Payments",
+    description:
+      "Checkout should never be the bottleneck. We build point-of-sale systems for shops, restaurants and salons — fast billing, M-Pesa and card payments, stock that updates itself and receipts customers trust.",
+    examples: [],
+  },
+  {
+    num: "08",
+    icon: Bot,
+    title: "AI Automation",
+    description:
+      "Repetitive work is a tax on your team. We deploy AI assistants and automated workflows that answer customers, qualify leads, process documents and keep your tools talking to each other.",
+    examples: [],
+  },
 ]
 
 export function ServicesSection() {
@@ -84,7 +100,7 @@ export function ServicesSection() {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-gray-100 border border-gray-100 rounded-3xl overflow-hidden">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-gray-100 border border-gray-100 rounded-3xl overflow-hidden">
           {services.map(({ num, icon: Icon, title, description, examples }) => (
             <div
               key={num}

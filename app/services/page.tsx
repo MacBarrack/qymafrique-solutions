@@ -5,7 +5,8 @@ import { Footer } from "@/components/footer"
 
 export const metadata = {
   title: "Services - Qymafrique Solutions",
-  description: "Web development, mobile apps, e-commerce, branding, and digital marketing services.",
+  description:
+    "Web development, mobile apps, e-commerce, POS & payments, AI automation, branding, and digital marketing services.",
 }
 
 export default function ServicesPage() {
