@@ -1,12 +1,13 @@
 import Link from "next/link"
 import { Mail, MapPin, Clock, MessageCircle, ArrowRight } from "lucide-react"
+import { ContactForm } from "@/components/contact-form"
 
 const channels = [
   {
     icon: Mail,
     label: "Email",
-    value: "sales@qymafrique.co.ke",
-    href: "mailto:sales@qymafrique.co.ke",
+    value: "hello@qymafrique.com",
+    href: "mailto:hello@qymafrique.com",
     color: "text-blue-600",
     bg: "bg-blue-50",
   },
@@ -88,10 +89,18 @@ export function ContactSection() {
 
           {/* Right */}
           <div className="bg-white rounded-3xl border border-gray-200 p-7 sm:p-10 shadow-sm">
-            <h3 className="text-xl font-black text-black mb-2">Ready to Start?</h3>
-            <p className="text-sm text-gray-500 mb-7 leading-relaxed">
-              Whether it's a website, app, or full digital strategy — we're ready to bring your vision to life.
+            <h3 className="text-xl font-black text-black mb-2">Send us a message</h3>
+            <p className="text-sm text-gray-500 mb-6 leading-relaxed">
+              Tell us what you are working on. Your note lands straight in our inbox and we reply within one business day.
             </p>
+
+            <ContactForm />
+
+            <div className="my-7 flex items-center gap-3">
+              <span className="h-px flex-1 bg-gray-200" />
+              <span className="text-[11px] font-bold uppercase tracking-widest text-gray-400">Or</span>
+              <span className="h-px flex-1 bg-gray-200" />
+            </div>
 
             <div className="space-y-3">
               <Link href="/quote" className="block">
@@ -112,7 +121,7 @@ export function ContactSection() {
               </a>
 
               <a
-                href="mailto:sales@qymafrique.co.ke"
+                href="mailto:hello@qymafrique.com"
                 className="flex items-center justify-between px-5 py-4 bg-white hover:bg-gray-50 text-black text-sm font-bold rounded-2xl border border-gray-200 transition-colors"
               >
                 Send an Email

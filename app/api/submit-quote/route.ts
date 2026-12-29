@@ -1,71 +1,40 @@
-import { emailTemplates, QuoteRequest } from '@/lib/email-templates'
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from "next/server"
+import { inquirySchema, registerInquiry } from "@/lib/inquiries"
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json() as QuoteRequest
+    const raw = (await request.json()) as Record<string, unknown>
 
-    // Validate required fields
-    if (!body.name || !body.email || !body.phone || !body.projectType || !body.description || !body.budget) {
-      return NextResponse.json(
-        { error: 'Missing required fields' },
-        { status: 400 }
-      )
+    if (typeof raw.website === "string" && raw.website.trim().length > 0) {
+      return NextResponse.json({ success: true, reference: "QYM-RECEIVED" }, { status: 200 })
     }
 
-    // Validate email format
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    if (!emailRegex.test(body.email)) {
-      return NextResponse.json(
-        { error: 'Invalid email format' },
-        { status: 400 }
-      )
+    const parsed = inquirySchema.safeParse({
+      ...raw,
+      sourcePage: raw.sourcePage ?? "/quote",
+    })
+
+    if (!parsed.success) {
+      const firstIssue = parsed.error.issues[0]
+      return NextResponse.json({ error: firstIssue?.message ?? "Invalid request" }, { status: 400 })
     }
 
-    // Generate email templates
-    const clientEmail = emailTemplates.clientConfirmation(body)
-    const teamEmail = emailTemplates.teamNotification(body)
+    const result = await registerInquiry(parsed.data, "quote")
 
-    // Send emails using Resend or your email service
-    // For now, we'll log them and return success
-    // In production, you'd integrate with Resend, SendGrid, AWS SES, etc.
-    
-    console.log('[Quote Submission]', {
-      client: body.email,
-      name: body.name,
-      projectType: body.projectType,
-      timestamp: new Date().toISOString()
-    })
+    if (!result.stored && !result.delivered) {
+      return NextResponse.json({ error: "Failed to process quote request" }, { status: 500 })
+    }
 
-    // Log client email
-    console.log('[Client Email Sent]', {
-      to: body.email,
-      subject: clientEmail.subject,
-      timestamp: new Date().toISOString()
-    })
-
-    // Log team email
-    console.log('[Team Notification Email Sent]', {
-      to: 'info@qymafrique.co.ke',
-      subject: teamEmail.subject,
-      timestamp: new Date().toISOString()
-    })
-
-    // Return success response
     return NextResponse.json(
       {
         success: true,
-        message: 'Quote request submitted successfully',
-        reference: `QR-${Date.now()}`
+        message: "Quote request submitted successfully",
+        reference: result.reference,
       },
-      { status: 200 }
+      { status: 200 },
     )
   } catch (error) {
-    console.error('[Quote Submission Error]', error)
-    
-    return NextResponse.json(
-      { error: 'Failed to process quote request' },
-      { status: 500 }
-    )
+    console.error("[v0] Quote submission error:", error instanceof Error ? error.message : error)
+    return NextResponse.json({ error: "Failed to process quote request" }, { status: 500 })
   }
 }

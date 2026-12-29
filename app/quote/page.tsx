@@ -59,11 +59,11 @@ export default function QuotePage() {
                 WhatsApp
               </a>
               <a
-                href="mailto:info@qymafrique.co.ke"
+                href="mailto:hello@qymafrique.com"
                 className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white hover:bg-gray-50 text-gray-700 text-xs font-semibold border border-gray-200 rounded-xl transition-colors"
               >
                 <Mail className="w-3.5 h-3.5 text-blue-500" />
-                info@qymafrique.co.ke
+                hello@qymafrique.com
               </a>
               <a
                 href="tel:+254717687202"

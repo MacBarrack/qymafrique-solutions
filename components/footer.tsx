@@ -79,11 +79,11 @@ export function Footer() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="mailto:info@qymafrique.co.ke"
+                  href="mailto:hello@qymafrique.com"
                   className="flex items-start gap-2.5 text-sm text-gray-400 hover:text-white transition-colors group"
                 >
                   <Mail className="w-4 h-4 mt-0.5 shrink-0 text-gray-600 group-hover:text-blue-400 transition-colors" />
-                  info@qymafrique.co.ke
+                  hello@qymafrique.com
                 </a>
               </li>
               <li>
