@@ -9,8 +9,8 @@ const services = [
     description:
       "Your website is where customers first meet your business. We build fast, intuitive platforms that help people accomplish their goals and keep them coming back.",
     examples: [
-      { name: "Weva Technologies", url: "https://www.wevatechnologies.software" },
-      { name: "World Concepts",    url: "https://www.worldconcepts.co.ke" },
+      { name: "DigiKadi", url: "https://digikadi.vercel.app" },
+      { name: "WAD SMS",  url: "https://wad-sms-v2.vercel.app" },
     ],
   },
   {
@@ -20,7 +20,7 @@ const services = [
     description:
       "Every interaction shapes how people feel about your business. We help you control that feeling — from first impression to lasting memory.",
     examples: [
-      { name: "Africa Sojourners", url: "https://asohapp.vercel.app" },
+      { name: "Africa Sojourners", url: "https://africasojournersofhope.org" },
       { name: "Nitibu Healthcare", url: "https://nitibuhealthcare.com" },
     ],
   },
@@ -30,7 +30,10 @@ const services = [
     title: "E-Commerce Solutions",
     description:
       "Selling online should feel natural. We build e-commerce experiences that make buying easy, payment secure, and inventory effortless.",
-    examples: [],
+    examples: [
+      { name: "Destiny Gadgets", url: "https://destiny-orcin.vercel.app" },
+      { name: "Nitibu Healthcare", url: "https://www.nitibuhealthcare.com" },
+    ],
   },
   {
     num: "04",
@@ -58,8 +61,8 @@ const services = [
     description:
       "Great work starts with great strategy. We don't just make things look good — we make sure they work toward your specific goals.",
     examples: [
-      { name: "World Concepts",    url: "https://www.worldconcepts.co.ke" },
-      { name: "Weva Technologies", url: "https://www.wevatechnologies.software" },
+      { name: "SNL Auditors", url: "https://snl-auditors.vercel.app" },
+      { name: "AQILI",        url: "https://aqili-woad.vercel.app" },
     ],
   },
 ]

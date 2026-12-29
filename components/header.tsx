@@ -151,11 +151,16 @@ export function Header() {
             <nav className="flex items-center gap-0.5">
               {navLinks
                 .filter((l) => l.href !== "/")
-                .map(({ href, label }) => (
-                  <NavLink key={href} href={href} active={pathname === href}>
-                    {label}
-                  </NavLink>
-                ))}
+                .map(({ href, label }) => {
+                  const active =
+                    pathname === href ||
+                    (href === "/portfolio" && pathname.startsWith("/work"))
+                  return (
+                    <NavLink key={href} href={href} active={active}>
+                      {label}
+                    </NavLink>
+                  )
+                })}
             </nav>
 
             <div className="flex items-center gap-2">
@@ -181,7 +186,9 @@ export function Header() {
         >
           <div className="flex items-center justify-around">
             {navLinks.map(({ href, label, icon: Icon }) => {
-              const active = pathname === href
+              const active =
+                pathname === href ||
+                (href === "/portfolio" && pathname.startsWith("/work"))
               return (
                 <Link
                   key={href}
