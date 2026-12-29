@@ -1,14 +1,20 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useState } from "react"
 import Link from "next/link"
-import { ArrowLeft, ArrowRight, LockKeyhole } from "lucide-react"
+import { ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole } from "lucide-react"
 import { loginAdmin, type LoginState } from "@/app/admin/actions"
 
 const initialState: LoginState = {}
 
 export default function AdminLoginPage() {
   const [state, formAction, pending] = useActionState(loginAdmin, initialState)
+  const [showPassword, setShowPassword] = useState(false)
+  const [capsLock, setCapsLock] = useState(false)
+
+  const trackCapsLock = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    setCapsLock(event.getModifierState?.("CapsLock") ?? false)
+  }
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-16">
@@ -35,16 +41,34 @@ export default function AdminLoginPage() {
             <label htmlFor="password" className="text-xs font-bold uppercase tracking-wider text-gray-500">
               Password
             </label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              required
-              autoComplete="current-password"
-              autoFocus
-              className="h-11 w-full rounded-xl border border-gray-200 bg-gray-50 px-4 text-sm text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/10"
-              placeholder="Team password"
-            />
+
+            <div className="relative">
+              <input
+                id="password"
+                name="password"
+                type={showPassword ? "text" : "password"}
+                required
+                autoComplete="current-password"
+                autoFocus
+                onKeyUp={trackCapsLock}
+                onKeyDown={trackCapsLock}
+                className="h-11 w-full rounded-xl border border-gray-200 bg-gray-50 pl-4 pr-11 text-sm text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/10"
+                placeholder="Team password"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((visible) => !visible)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-pressed={showPassword}
+                className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+
+            {capsLock && (
+              <p className="text-xs font-medium text-amber-600">Caps Lock is on.</p>
+            )}
 
             {state.error && (
               <p role="alert" className="text-xs leading-relaxed text-red-600">
@@ -61,6 +85,10 @@ export default function AdminLoginPage() {
               {!pending && <ArrowRight className="h-4 w-4" />}
             </button>
           </form>
+
+          <p className="mt-5 text-[11px] leading-relaxed text-gray-400">
+            Forgot it? Ask v0 in chat to reset the admin password.
+          </p>
         </div>
       </div>
     </main>

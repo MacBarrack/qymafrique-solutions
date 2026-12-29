@@ -16,9 +16,9 @@ export async function loginAdmin(_prev: LoginState, formData: FormData): Promise
     return { error: "Admin access is not configured. Add ADMIN_PASSWORD to the project first." }
   }
 
-  const password = String(formData.get("password") ?? "")
+  const password = String(formData.get("password") ?? "").trim()
   if (!password || !checkPassword(password)) {
-    return { error: "Incorrect password. Please try again." }
+    return { error: "Incorrect password. Use the eye icon to check what you typed — it is case-sensitive." }
   }
 
   const store = await cookies()
