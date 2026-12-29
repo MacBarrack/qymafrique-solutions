@@ -10,6 +10,8 @@ const PROJECT_TYPES = [
   { value: "static",    label: "Website" },
   { value: "webapp",    label: "Web Application" },
   { value: "ecommerce", label: "E-Commerce Store" },
+  { value: "pos",       label: "POS & Payments System" },
+  { value: "ai",        label: "AI Automation" },
   { value: "branding",  label: "Branding & Identity" },
   { value: "mobile",    label: "Mobile App" },
   { value: "other",     label: "Something Else" },

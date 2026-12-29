@@ -116,7 +116,7 @@ export function PricingSection() {
           <div>
             <h3 className="text-lg font-black text-black">Need Something Custom?</h3>
             <p className="text-sm text-gray-500 mt-1 max-w-lg leading-relaxed">
-              We also offer print &amp; packaging design, custom integrations, and ongoing maintenance packages. Contact us for a personalised quote.
+              We also build POS systems, AI automation, print &amp; packaging design, custom integrations, and ongoing maintenance packages. Contact us for a personalised quote.
             </p>
           </div>
           <a href="tel:+254717687202">
